@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Conagua.Core/Conagua.Core.csproj" />
+    <Project Path="src/Conagua/Conagua.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Conagua.Tests/Conagua.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v7
+
+      - name: Configurar .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restaurar dependencias
+        run: dotnet restore Conagua.slnx
+
+      - name: Compilar
+        run: dotnet build Conagua.slnx -c Release --no-restore --nologo
+
+      - name: Ejecutar pruebas unitarias
+        run: dotnet test tests/Conagua.Tests/Conagua.Tests.csproj -c Release --no-build --nologo
+
+      - name: Publicar ejecutable autocontenido
+        run: >
+          dotnet publish src/Conagua/Conagua.csproj -c Release -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none
+          -p:DebugSymbols=false
+          -o publish/win-x64
+
+      - name: Generar checksum SHA-256
+        shell: pwsh
+        run: |
+          $exe = "publish/win-x64/Conagua.exe"
+          if (-not (Test-Path $exe)) {
+            throw "No se generó el ejecutable esperado."
+          }
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $line = "$hash  Conagua.exe"
+          Set-Content -Path "$exe.sha256" -Value $line -Encoding ascii
+          Write-Host $line
+
+      - name: Subir artefacto de Windows
+        uses: actions/upload-artifact@v7
+        with:
+          name: Conagua-win-x64
+          path: |
+            publish/win-x64/Conagua.exe
+            publish/win-x64/Conagua.exe.sha256
+          if-no-files-found: error
+          retention-days: 7

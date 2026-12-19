@@ -1,0 +1,26 @@
+# Binarios de compilación
+bin/
+obj/
+dist/
+publish/
+artifacts/
+*.nupkg
+
+# Visual Studio e IDE
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Respaldos y archivos locales
+Respaldos/
+respaldos/
+*.log
+*.tmp
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

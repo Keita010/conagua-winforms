@@ -1,0 +1,56 @@
+name: Reportar un error
+description: Informa de un fallo reproducible en la aplicación.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por tomarte el tiempo de reportar. Antes de enviar, revisa que no incluyas contraseñas, cadenas de conexión, respaldos SQL ni datos personales reales.
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción del problema
+      description: ¿Qué ocurrió y en qué parte de la aplicación?
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      description: Escribe la secuencia de acciones que lleva al fallo.
+      placeholder: |
+        1. Abrir la aplicación e iniciar sesión.
+        2. Entrar a Consumo mensual.
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamiento esperado
+      description: ¿Qué debería haber pasado?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión del Sistema de Gestión CONAGUA
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: Entorno
+      description: Sistema operativo y versión de MySQL o MariaDB.
+      placeholder: "Windows 11 x64, MariaDB 11.8"
+    validations:
+      required: true
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidencia adicional
+      description: Capturas, mensajes de error o registros sin datos sensibles.
+    validations:
+      required: false

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar una vulnerabilidad
+    url: https://github.com/Keita010/conagua-winforms/security/advisories/new
+    about: Envía el reporte de forma privada, sin datos reales ni credenciales.
+  - name: Documentación del proyecto
+    url: https://github.com/Keita010/conagua-winforms#documentación
+    about: Revisa el README, la arquitectura y la guía de desarrollo antes de abrir un issue.
